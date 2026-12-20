@@ -1,89 +1,78 @@
 # ExpenseFlow
 
-> **Track every rupee. Build better financial habits.**
+<p align="center">
+  <strong>A calm, practical personal-finance dashboard for everyday decisions.</strong>
+</p>
 
-ExpenseFlow is a polished, full-stack personal finance dashboard for recording income, managing expenses, setting a monthly budget, and turning day-to-day transactions into useful financial insight.
+<p align="center">
+  <a href="https://expense-flow-khaki.vercel.app/"><strong>Explore the live app</strong></a>
+  &nbsp;·&nbsp;
+  <a href="#features">Features</a>
+  &nbsp;·&nbsp;
+  <a href="#run-it-locally">Local setup</a>
+  &nbsp;·&nbsp;
+  <a href="#deployment">Deployment</a>
+</p>
 
 <p align="center">
   <img src="frontend/src/assets/dashboard-light.png" alt="ExpenseFlow dashboard in light mode" width="49%" />
   <img src="frontend/src/assets/dashboard-dark.png" alt="ExpenseFlow dashboard in dark mode" width="49%" />
 </p>
 
-<p align="center">
-  <a href="#-what-you-can-do">Features</a> ·
-  <a href="#-quick-start">Quick start</a> ·
-  <a href="#-api-at-a-glance">API</a> ·
-  <a href="#-project-structure">Structure</a>
-</p>
+## Features
 
-## ✨ What you can do
-
-| Area | Included |
+| Area | What you can do |
 | --- | --- |
-| **Dashboard** | See total income, total expenses, current balance, recent activity, and budget progress at a glance. |
-| **Expense tracking** | Add, edit, delete, search, and filter expenses by title, category, and payment method. |
-| **Income tracking** | Organize salary, freelance, business, interest, gift, and other income sources. |
-| **Budget planning** | Set a monthly budget and monitor spending, remaining funds, and overspending. |
-| **Analytics** | Explore income-versus-expense trends and expense breakdowns by category. |
-| **Reports** | Download an executive PDF report with summaries, category analysis, and transaction tables for a selected period. |
-| **Account settings** | Update your profile, change your password, and sign out securely. |
-| **Personalization** | Switch between light and dark themes; preferences persist in the browser. |
+| Dashboard | Review income, expenses, balance, recent activity, and budget progress at a glance. |
+| Expenses | Create, edit, delete, search, and filter transactions by category or payment method. |
+| Income | Track salary, freelance work, business income, interest, gifts, and more. |
+| Budgeting | Set a monthly budget and see remaining funds or overspending immediately. |
+| Insights | Compare income with spending and understand expense categories visually. |
+| Reports | Download a polished PDF report for a selected reporting period. |
+| Account | Register, sign in, update your profile or password, and securely sign out. |
+| Appearance | Switch between light and dark themes; the preference is saved locally. |
 
-### A simple flow
+## Built with
 
-```mermaid
-graph LR
-    A["Create an account"] --> B["Add income and expenses"]
-    B --> C["Set a monthly budget"]
-    C --> D["Review dashboard and analytics"]
-    D --> E["Export a PDF report"]
+| Layer | Technology |
+| --- | --- |
+| Frontend | React 19, Vite, React Router, Tailwind CSS, Axios, Chart.js, pdfmake |
+| Backend | Node.js, Express, MongoDB, Mongoose, JWT, bcryptjs |
+| Hosting | Vercel (frontend), Render (API), MongoDB Atlas (database) |
+
+## Project structure
+
+```text
+ExpenseFlow/
+├── frontend/                  # Vite + React single-page application
+│   ├── public/                # Favicon and public assets
+│   └── src/
+│       ├── assets/            # Dashboard previews and visual assets
+│       ├── components/        # Shared interface components
+│       ├── lib/api.js         # Axios client and JWT header helper
+│       ├── pages/             # Landing, auth, dashboard, route guard
+│       └── utils/             # PDF report generation
+├── backend/                   # Express REST API
+│   └── src/
+│       ├── config/            # MongoDB connection
+│       ├── controllers/       # Application logic
+│       ├── middleware/        # JWT protection
+│       ├── models/            # Mongoose schemas
+│       └── routes/            # API endpoints
+└── package.json               # Convenience scripts for local development
 ```
 
-<details>
-<summary><strong>See the supported transaction fields</strong></summary>
-
-Every income and expense record includes:
-
-- Title and amount
-- Category
-- Transaction type: UPI, Cash, Card, or Bank Transfer
-- Date
-- Optional description
-
-Default expense categories are Food, Travel, Shopping, Bills, Health, Entertainment, and Other. Default income categories are Salary, Freelance, Business, Interest, Gift, and Other.
-
-</details>
-
-## 🧱 Tech stack
-
-**Frontend**
-
-- React 19 with React Router
-- Vite
-- Tailwind CSS 4
-- Axios for API requests
-- Chart.js for interactive charts
-- pdfmake for browser-generated PDF reports
-- React Hot Toast for feedback messages
-
-**Backend**
-
-- Node.js and Express 5
-- MongoDB with Mongoose
-- JWT authentication
-- bcryptjs password hashing
-- CORS and dotenv configuration
-
-## 🚀 Quick start
+## Run it locally
 
 ### Prerequisites
 
-- Node.js 18+ and npm
-- A MongoDB database, local or hosted
+- Node.js 20 or later
+- npm
+- MongoDB running locally, or a MongoDB Atlas connection string
 
 ### 1. Install dependencies
 
-From the project root:
+From the repository root:
 
 ```bash
 npm install
@@ -91,7 +80,7 @@ npm install --prefix frontend
 npm install --prefix backend
 ```
 
-### 2. Configure the backend
+### 2. Configure the API
 
 Create `backend/.env`:
 
@@ -102,111 +91,115 @@ PORT=5000
 CLIENT_URL=http://localhost:5173
 ```
 
-### 3. Configure the frontend (optional)
+### 3. Configure the frontend
 
-The frontend defaults to `http://localhost:5000/api`. To use another API URL, create `frontend/.env`:
+Create `frontend/.env`:
 
 ```env
 VITE_API_URL=http://localhost:5000/api
 ```
 
-### 4. Start the app
+> Only put public configuration in `VITE_*` variables. Vite includes them in the browser bundle.
 
-Run both services together:
+### 4. Start the app
 
 ```bash
 npm run dev
 ```
 
-Then open [http://localhost:5173](http://localhost:5173).
+Open [http://localhost:5173](http://localhost:5173). You can also run the applications separately with `npm run dev:frontend` and `npm run dev:backend`.
 
-You can also run the services separately:
+## API overview
 
-```bash
-npm run dev:backend
-npm run dev:frontend
-```
+All routes except registration, login, and health require an `Authorization: Bearer <token>` header.
 
-> The backend connects to MongoDB before it starts listening. If `MONGO_URI` is missing or invalid, the API will not start.
+| Method | Endpoint | Purpose |
+| --- | --- | --- |
+| `GET` | `/api/health` | Health check |
+| `POST` | `/api/auth/register` | Create an account |
+| `POST` | `/api/auth/login` | Sign in |
+| `GET`, `PATCH` | `/api/auth/me` | View or update profile |
+| `PATCH` | `/api/auth/me/password` | Change password |
+| `GET`, `POST` | `/api/expenses` | List or create expenses |
+| `PUT`, `DELETE` | `/api/expenses/:id` | Update or delete an expense |
+| `GET`, `POST` | `/api/income` | List or create income entries |
+| `PUT`, `DELETE` | `/api/income/:id` | Update or delete an income entry |
+| `GET`, `PUT` | `/api/budget` | Read or update the monthly budget |
 
-## 📜 Available scripts
+## Deployment
 
-| Command | Purpose |
-| --- | --- |
-| `npm run dev` | Start frontend and backend together |
-| `npm run dev:frontend` | Start the Vite development server |
-| `npm run dev:backend` | Start the Express server with Nodemon |
-| `npm run build` | Create a production frontend build |
-| `npm run lint` | Run the frontend ESLint checks |
-
-## 🔌 API at a glance
-
-All protected routes require an `Authorization: Bearer <token>` header.
-
-| Method | Endpoint | Purpose | Auth |
-| --- | --- | --- | :---: |
-| `GET` | `/api/health` | Check whether the API is running | No |
-| `POST` | `/api/auth/register` | Create an account | No |
-| `POST` | `/api/auth/login` | Sign in and receive a JWT | No |
-| `GET` | `/api/auth/me` | Restore the current session | Yes |
-| `PATCH` | `/api/auth/me` | Update the profile name | Yes |
-| `PATCH` | `/api/auth/me/password` | Change the password | Yes |
-| `GET` | `/api/expenses` | List the signed-in user’s expenses | Yes |
-| `POST` / `PUT` / `DELETE` | `/api/expenses` | Create, update, or delete an expense | Yes |
-| `GET` | `/api/income` | List the signed-in user’s income | Yes |
-| `POST` / `PUT` / `DELETE` | `/api/income` | Create, update, or delete income | Yes |
-| `GET` / `PUT` | `/api/budget` | Read or update the monthly budget | Yes |
-
-## 🗂️ Project structure
+ExpenseFlow is deployed as three connected services:
 
 ```text
-ExpenseFlow/
-├─ frontend/
-│  ├─ public/                 # Favicon and public assets
-│  └─ src/
-│     ├─ components/          # Shared UI, forms, navigation, and modals
-│     ├─ pages/               # Landing, auth, and dashboard screens
-│     ├─ utils/               # PDF report generation
-│     ├─ lib/api.js           # Axios client and JWT header handling
-│     └─ index.css            # Tailwind entry point and theme tokens
-├─ backend/
-│  └─ src/
-│     ├─ config/              # MongoDB connection
-│     ├─ controllers/         # Auth, income, expense, and budget logic
-│     ├─ middleware/          # JWT authentication middleware
-│     ├─ models/              # Mongoose schemas
-│     ├─ routes/              # REST API routes
-│     └─ server.js            # API bootstrap
-├─ package.json               # Workspace scripts
-└─ README.md
+Browser → Vercel React app → Render Express API → MongoDB Atlas
 ```
 
-## 🔐 Authentication and data flow
+### MongoDB Atlas
 
-1. A user registers or logs in through the React client.
-2. The API returns a JWT valid for seven days.
-3. The client stores the token locally and attaches it to protected Axios requests.
-4. The backend validates the token and scopes every income, expense, and budget operation to the authenticated user.
-5. Passwords are hashed with bcryptjs and are never returned in API responses.
+1. Create a cluster and a database user with `readWrite` access to the `expenseflow` database.
+2. Add your Render service's outbound IP ranges to Atlas Network Access.
+3. Copy the connection string and use it as `MONGO_URI` in Render.
 
-## 🧪 Before opening a pull request
+### Render API
+
+Create a **Web Service** from this repository with:
+
+```text
+Root Directory: backend
+Build Command: npm ci
+Start Command: npm start
+Health Check Path: /api/health
+```
+
+Set these environment variables in Render:
+
+```env
+MONGO_URI=<your MongoDB Atlas connection string>
+JWT_SECRET=<a long, unique random secret>
+CLIENT_URL=https://expense-flow-khaki.vercel.app
+```
+
+Render provides `PORT` automatically; do not add it manually. Confirm the API is healthy at `https://YOUR-RENDER-SERVICE.onrender.com/api/health`.
+
+### Vercel frontend
+
+Create a Vercel project from this repository with:
+
+```text
+Root Directory: frontend
+Framework Preset: Vite
+Build Command: npm run build
+Output Directory: dist
+```
+
+Set the Vercel production environment variable:
+
+```env
+VITE_API_URL=https://YOUR-RENDER-SERVICE.onrender.com/api
+```
+
+The Vercel project also needs an SPA fallback so refreshing `/dashboard` continues to work. Add `frontend/vercel.json`:
+
+```json
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+}
+```
+
+## Checks before a release
 
 ```bash
 npm run lint
 npm run build
 ```
 
-When testing manually, verify registration, login/session restore, CRUD operations for both transaction types, budget updates, analytics with empty and populated data, theme persistence, and PDF downloads.
+Before publishing, test account creation, login, transaction CRUD, budget updates, a direct refresh of `/dashboard`, and PDF downloads.
 
-## 🛣️ Possible next steps
+## Live application
 
-- **AI-Powered Receipt Capture** — Upload receipt images and automatically extract key expense details such as merchant, amount, date, category, and payment method, with a review step before saving.
-- **Automated Testing** — Add comprehensive API and component tests to improve reliability and maintainability.
-- **Advanced Data Filtering** — Introduce server-side pagination and richer date-range filtering for faster and more flexible expense tracking.
-- **Improved Chart Integration** — Move Chart.js from the CDN to the frontend dependency graph for cleaner and more maintainable integration.
-- **Production-Ready Deployment** — Add deployment configuration, environment examples, and production setup guidance.
-- **Recurring Transactions & CSV Export** — Support recurring income and expenses while allowing users to export their financial data as CSV.
+Visit **[expense-flow-khaki.vercel.app](https://expense-flow-khaki.vercel.app/)**.
 
 ---
 
-<p align="center">Built with React, Express, MongoDB, and a little financial clarity.</p>
+Built to make every rupee easier to understand.
