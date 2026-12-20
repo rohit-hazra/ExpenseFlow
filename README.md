@@ -15,8 +15,7 @@
 </p>
 
 <p align="center">
-  <img src="frontend/src/assets/dashboard-light.png" alt="ExpenseFlow dashboard in light mode" width="49%" />
-  <img src="frontend/src/assets/dashboard-dark.png" alt="ExpenseFlow dashboard in dark mode" width="49%" />
+  <img src="frontend/src/assets/dashboard-light.png" alt="ExpenseFlow dashboard" width="85%" />
 </p>
 
 ## Features
