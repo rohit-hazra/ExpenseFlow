@@ -3,6 +3,8 @@ import { useNavigate } from 'react-router-dom'
 import toast from 'react-hot-toast'
 import Footer from '../components/Footer'
 import Header from '../components/Header'
+import dashboardDark from '../assets/dashboard-dark.png'
+import dashboardLight from '../assets/dashboard-light.png'
 import { ChartIcon, ShieldIcon, WalletIcon } from '../components/Icons'
 
 const heroStats = [
@@ -347,11 +349,7 @@ function LandingPage({ theme, onToggleTheme }) {
               {/* Dashboard Screenshot Area */}
               <div className="mt-4 overflow-hidden rounded-[1.5rem]">
                 <img
-                  src={
-                    isDarkThemeTheme
-                      ? "/src/assets/dashboard-dark.png"
-                      : "/src/assets/dashboard-light.png"
-                  }
+                  src={isDarkThemeTheme ? dashboardDark : dashboardLight}
                   alt="ExpenseFlow Dashboard"
                   className="w-full rounded-[1.5rem] object-cover transition-all duration-300"
                 />
