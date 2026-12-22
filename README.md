@@ -10,14 +10,13 @@
 
 ## 📚 Table of contents
 
-- [✨ Features](#features)
-- [🛠️ Built with](#built-with)
-- [🗂️ Project structure](#project-structure)
-- [🚀 Run it locally](#run-it-locally)
-- [🔌 API overview](#api-overview)
-- [☁️ Deployment](#deployment)
-- [✅ Checks before a release](#checks-before-a-release)
-- [🌐 Live application](#live-application)
+- [ Features](#features)
+- [ Built with](#built-with)
+- [ Project structure](#project-structure)
+- [🏗️ Project architecture](#project-architecture)
+- [ Run it locally](#run-it-locally)
+- [ API overview](#api-overview)
+- [ Live application](#live-application)
 
 <p align="center">
   <img src="frontend/src/assets/dashboard-light.png" alt="ExpenseFlow dashboard" width="60%" />
@@ -44,7 +43,6 @@
 | --- | --- |
 | 🎨 Frontend | React 19, Vite, React Router, Tailwind CSS, Axios, Chart.js, pdfmake |
 | ⚙️ Backend | Node.js, Express, MongoDB, Mongoose, JWT, bcryptjs |
-| ☁️ Hosting | Vercel (frontend), Render (API), MongoDB Atlas (database) |
 
 <a id="project-structure"></a>
 ## 🗂️ Project structure
@@ -69,6 +67,28 @@ ExpenseFlow/
 └── package.json               # Convenience scripts for local development
 ```
 
+<a id="project-architecture"></a>
+## 🏗️ Project architecture
+
+ExpenseFlow follows a clean client–server architecture. The React interface presents financial data and captures user actions, while the Express API securely processes requests and stores account data in MongoDB.
+
+```mermaid
+flowchart LR
+    U[👤 User] --> F[🎨 React + Vite Frontend]
+    F <-->|Axios requests · JWT authentication| A[⚙️ Express REST API]
+    A --> R[🛣️ Routes]
+    R --> C[🧠 Controllers]
+    C --> M[📦 Mongoose Models]
+    M <--> D[(🗄️ MongoDB Database)]
+```
+
+| Layer | Responsibility |
+| --- | --- |
+| 🎨 Frontend | Delivers the responsive dashboard, visual insights, authentication screens, and transaction forms. |
+| ⚙️ API | Exposes REST endpoints, applies authentication, and coordinates the application workflow. |
+| 🧠 Application logic | Controllers handle accounts, income, expenses, and monthly budgets. |
+| 🗄️ Data layer | Mongoose models structure and persist financial records in MongoDB. |
+
 <a id="run-it-locally"></a>
 ## 🚀 Run it locally
 
@@ -78,7 +98,14 @@ ExpenseFlow/
 - npm
 - MongoDB running locally, or a MongoDB Atlas connection string
 
-### 1. 📦 Install dependencies
+### 1. 📥 Clone the repository
+
+```bash
+git clone https://github.com/rohit-hazra/ExpenseFlow.git
+cd ExpenseFlow
+```
+
+### 2. 📦 Install dependencies
 
 From the repository root:
 
@@ -88,7 +115,7 @@ npm install --prefix frontend
 npm install --prefix backend
 ```
 
-### 2. ⚙️ Configure the API
+### 3. ⚙️ Configure the API
 
 Create `backend/.env`:
 
@@ -99,7 +126,7 @@ PORT=5000
 CLIENT_URL=http://localhost:5173
 ```
 
-### 3. 🎨 Configure the frontend
+### 4. 🎨 Configure the frontend
 
 Create `frontend/.env`:
 
@@ -109,7 +136,7 @@ VITE_API_URL=http://localhost:5000/api
 
 > 🔐 Only put public configuration in `VITE_*` variables. Vite includes them in the browser bundle.
 
-### 4. ▶️ Start the app
+### 5. ▶️ Start the app
 
 ```bash
 npm run dev
@@ -135,77 +162,7 @@ Open [http://localhost:5173](http://localhost:5173) and take charge of your fina
 | `PUT`, `DELETE` | `/api/income/:id` | Update or delete an income entry |
 | `GET`, `PUT` | `/api/budget` | Read or update the monthly budget |
 
-<a id="deployment"></a>
-## ☁️ Deployment
-
-ExpenseFlow is deployed as three connected services:
-
-```text
-Browser → Vercel React app → Render Express API → MongoDB Atlas
-```
-
-### 🗄️ MongoDB Atlas
-
-1. Create a cluster and a database user with `readWrite` access to the `expenseflow` database.
-2. Add your Render service's outbound IP ranges to Atlas Network Access.
-3. Copy the connection string and use it as `MONGO_URI` in Render.
-
-### ⚙️ Render API
-
-Create a **Web Service** from this repository with:
-
-```text
-Root Directory: backend
-Build Command: npm ci
-Start Command: npm start
-Health Check Path: /api/health
-```
-
-Set these environment variables in Render:
-
-```env
-MONGO_URI=<your MongoDB Atlas connection string>
-JWT_SECRET=<a long, unique random secret>
-CLIENT_URL=https://expense-flow-khaki.vercel.app
-```
-
-Render provides `PORT` automatically; do not add it manually. Confirm the API is healthy at `https://YOUR-RENDER-SERVICE.onrender.com/api/health`.
-
-### ▲ Vercel frontend
-
-Create a Vercel project from this repository with:
-
-```text
-Root Directory: frontend
-Framework Preset: Vite
-Build Command: npm run build
-Output Directory: dist
-```
-
-Set the Vercel production environment variable:
-
-```env
-VITE_API_URL=https://YOUR-RENDER-SERVICE.onrender.com/api
-```
-
-The Vercel project also needs an SPA fallback so refreshing `/dashboard` continues to work. Add `frontend/vercel.json`:
-
-```json
-{
-  "$schema": "https://openapi.vercel.sh/vercel.json",
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
-}
-```
-
-<a id="checks-before-a-release"></a>
-## ✅ Checks before a release
-
-```bash
-npm run lint
-npm run build
-```
-
-Before publishing, test account creation, login, transaction CRUD, budget updates, a direct refresh of `/dashboard`, and PDF downloads. ✨
+> 💼 **ExpenseFlow brings together a refined user experience and a dependable full-stack foundation to make personal finance management simple, secure, and meaningful.** From daily expense tracking to smarter budgeting decisions, every feature is designed to give users a clearer view of their financial journey.
 
 <a id="live-application"></a>
 ## 🌐 Live application
