@@ -13,7 +13,7 @@
 - [ Features](#features)
 - [ Built with](#built-with)
 - [ Project structure](#project-structure)
-- [🏗️ Project architecture](#project-architecture)
+- [ Project architecture](#project-architecture)
 - [ Run it locally](#run-it-locally)
 - [ API overview](#api-overview)
 - [ Live application](#live-application)
