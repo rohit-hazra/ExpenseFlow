@@ -1,7 +1,7 @@
 # ExpenseFlow
 
 <p align="center">
-  <strong>A calm, practical personal-finance dashboard for everyday decisions.</strong>
+  <strong>💸 Your smart, elegant command centre for confident everyday money decisions.</strong>
 </p>
 
 <p align="center">
@@ -14,11 +14,23 @@
   <a href="#deployment">Deployment</a>
 </p>
 
+## 📚 Table of contents
+
+- [✨ Features](#features)
+- [🛠️ Built with](#built-with)
+- [🗂️ Project structure](#project-structure)
+- [🚀 Run it locally](#run-it-locally)
+- [🔌 API overview](#api-overview)
+- [☁️ Deployment](#deployment)
+- [✅ Checks before a release](#checks-before-a-release)
+- [🌐 Live application](#live-application)
+
 <p align="center">
   <img src="frontend/src/assets/dashboard-light.png" alt="ExpenseFlow dashboard" width="60%" />
 </p>
 
-## Features
+<a id="features"></a>
+## ✨ Features
 
 | Area | What you can do |
 | --- | --- |
@@ -31,7 +43,8 @@
 | Account | Register, sign in, update your profile or password, and securely sign out. |
 | Appearance | Switch between light and dark themes; the preference is saved locally. |
 
-## Built with
+<a id="built-with"></a>
+## 🛠️ Built with
 
 | Layer | Technology |
 | --- | --- |
@@ -39,7 +52,8 @@
 | Backend | Node.js, Express, MongoDB, Mongoose, JWT, bcryptjs |
 | Hosting | Vercel (frontend), Render (API), MongoDB Atlas (database) |
 
-## Project structure
+<a id="project-structure"></a>
+## 🗂️ Project structure
 
 ```text
 ExpenseFlow/
@@ -61,7 +75,8 @@ ExpenseFlow/
 └── package.json               # Convenience scripts for local development
 ```
 
-## Run it locally
+<a id="run-it-locally"></a>
+## 🚀 Run it locally
 
 ### Prerequisites
 
@@ -106,9 +121,10 @@ VITE_API_URL=http://localhost:5000/api
 npm run dev
 ```
 
-Open [http://localhost:5173](http://localhost:5173). You can also run the applications separately with `npm run dev:frontend` and `npm run dev:backend`.
+Open [http://localhost:5173](http://localhost:5173) and take charge of your finances. You can also run the applications separately with `npm run dev:frontend` and `npm run dev:backend`.
 
-## API overview
+<a id="api-overview"></a>
+## 🔌 API overview
 
 All routes except registration, login, and health require an `Authorization: Bearer <token>` header.
 
@@ -125,7 +141,8 @@ All routes except registration, login, and health require an `Authorization: Bea
 | `PUT`, `DELETE` | `/api/income/:id` | Update or delete an income entry |
 | `GET`, `PUT` | `/api/budget` | Read or update the monthly budget |
 
-## Deployment
+<a id="deployment"></a>
+## ☁️ Deployment
 
 ExpenseFlow is deployed as three connected services:
 
@@ -186,7 +203,8 @@ The Vercel project also needs an SPA fallback so refreshing `/dashboard` continu
 }
 ```
 
-## Checks before a release
+<a id="checks-before-a-release"></a>
+## ✅ Checks before a release
 
 ```bash
 npm run lint
@@ -195,10 +213,14 @@ npm run build
 
 Before publishing, test account creation, login, transaction CRUD, budget updates, a direct refresh of `/dashboard`, and PDF downloads.
 
-## Live application
+<a id="live-application"></a>
+## 🌐 Live application
 
-Visit **[expense-flow-khaki.vercel.app](https://expense-flow-khaki.vercel.app/)**.
+Explore the experience: **[expense-flow-khaki.vercel.app](https://expense-flow-khaki.vercel.app/)**.
 
 ---
 
-Built to make every rupee easier to understand.
+<p align="center">
+  <strong>✨ Crafted with vision by Rohit Hazra ✨</strong><br />
+  <em>Making every rupee clearer, every decision sharper, and every goal feel within reach. 🚀</em>
+</p>
